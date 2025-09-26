@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div>E-Commerce App</div>
+    <div>
+        <a href="{{ url_for('users.dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('users.logout') }}">Logout</a>
+    </div>
+</div>
+
+<!-- Container -->
+<div class="container">
+    <h2>My Order History</h2>
+
+    {% if orders %}
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order['OrderID'] }}</td>
+                    <td>{{ order['Name'] }}</td>
+                    <td>{{ order['Quantity'] }}</td>
+                    <td>{{ order['OrderDate'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No past orders found.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

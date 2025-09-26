@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="navbar">
+    <div>E-Commerce App</div>
+    <div>
+        <a href="{{ url_for('users.dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('users.logout') }}">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <h2>My Orders</h2>
+    {% if orders %}
+        <ul>
+        {% for order in orders %}
+            <li>{{ order['Name'] }} — Qty: {{ order['Quantity'] }} — Date: {{ order['OrderDate'] }}</li>
+            <li>
+                {{ order['Name'] }} — Qty: {{ order['Quantity'] }} — Date: {{ order['OrderDate'] }}
+                <form method="POST" action="{{ url_for('orders.cancel_order', order_id=order['OrderID']) }}" style="display:inline;">
+                <button type="submit" class="btn btn-danger">Cancel</button>
+                </form>
+            </li>
+
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No orders found.</p>
+    {% endif %}
+</div>
+</body>
+</html>

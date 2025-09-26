@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container center">
+    <h1>Welcome to E-Commerce App</h1>
+    <p>Please choose an option to get started:</p>
+
+    <div style="margin-top:20px;">
+        <a href="{{ url_for('users.register') }}" class="btn">Register</a>
+        <a href="{{ url_for('users.login') }}" class="btn">Login</a>
+    </div>
+</div>
+</body>
+</html>

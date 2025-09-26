@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div>E-Commerce App</div>
+    <div>
+        <a href="{{ url_for('users.dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('users.logout') }}">Logout</a>
+    </div>
+</div>
+
+<!-- Container -->
+<div class="container">
+    <h2>Products</h2>
+
+    <!-- Add Product (for Sellers only) -->
+    {% if session['role'] == 'Seller' %}
+        <div class="form-card">
+            <h3>Add New Product</h3>
+            <form method="POST" action="{{ url_for('products.add_product') }}">
+                <input type="text" name="name" placeholder="Product Name" required>
+                <input type="number" name="price" placeholder="Price" step="0.01" required>
+                <input type="number" name="stock" placeholder="Stock" required>
+                <button type="submit" class="btn">Add Product</button>
+            </form>
+        </div>
+    {% endif %}
+
+    <!-- Product List -->
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <h3>{{ product['Name'] }}</h3>
+            <p>Price: ₹{{ product['Price'] }}</p>
+            <p>Stock: {{ product['Stock'] }}</p>
+            {% if session['role'] == 'Customer' %}
+<form method="POST" action="{{ url_for('orders.place_order', product_id=product['ProductID']) }}">
+    <input type="number" name="quantity" value="1" min="1">
+    <button type="submit">Buy</button>
+</form>
+{% endif %}
+
+            <!-- Customer: Buy -->
+            {% if session['role'] == 'Customer' %}
+                <form method="POST" action="{{ url_for('orders.place_order', product_id=product['ProductID']) }}">
+                    <input type="number" name="quantity" min="1" max="{{ product['Stock'] }}" placeholder="Qty" required>
+                    <button type="submit" class="btn">Buy</button>
+                </form>
+
+            <!-- Seller: Update Stock/Price -->
+            {% elif session['role'] == 'Seller' and product['SellerID'] == session['user_id'] %}
+                <form method="POST" action="{{ url_for('products.update_product', product_id=product['ProductID']) }}">
+                    <input type="number" name="price" value="{{ product['Price'] }}" step="0.01" required>
+                    <input type="number" name="stock" value="{{ product['Stock'] }}" required>
+                    <button type="submit" class="btn">Update</button>
+                </form>
+            {% endif %}
+
+            <!-- Admin: Delete Product -->
+            {% if session['role'] == 'Admin' %}
+                <form method="POST" action="{{ url_for('products.delete_product', product_id=product['ProductID']) }}">
+                    <button type="submit" class="btn delete-btn">Delete</button>
+                </form>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<!-- JS -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div>E-Commerce App</div>
+    <div>
+        <a href="{{ url_for('users.logout') }}">Logout</a>
+    </div>
+</div>
+
+<!-- Container -->
+<div class="container">
+    <h2>Welcome, {{ session['username'] }} 👋</h2>
+    <p>You are logged in as: <strong>{{ session['role'] }}</strong></p>
+
+    <!-- Role Based Dashboards -->
+    {% if session['role'] == 'Customer' %}
+        <h3>Customer Dashboard</h3>
+        <ul>
+            <li><a href="{{ url_for('products.view_products') }}">Browse Products</a></li>
+            <li><a href="{{ url_for('orders.view_orders') }}">My Orders</a>
+            <li><a href="{{ url_for('orders.order_history') }}">Order History</a></li>
+        </ul>
+
+    {% elif session['role'] == 'Seller' %}
+        <h3>Seller Dashboard</h3>
+        <ul>
+            <li><a href="{{ url_for('products.view_products') }}">Manage My Products</a></li>
+        </ul>
+
+    {% elif session['role'] == 'Admin' %}
+        <h3>Admin Dashboard</h3>
+        <ul>
+            <li><a href="{{ url_for('users.manage_users') }}">Manage Users</a></li>
+            <li><a href="{{ url_for('products.view_products') }}">Manage Products</a></li>
+            <li><a href="{{ url_for('orders.all_orders') }}">View All Orders</a></li>
+        </ul>
+
+    {% endif %}
+</div>
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<!-- JS -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

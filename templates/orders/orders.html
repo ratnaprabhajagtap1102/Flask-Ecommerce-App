@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orders</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div>E-Commerce App</div>
+    <div>
+        <a href="{{ url_for('users.dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('users.logout') }}">Logout</a>
+    </div>
+</div>
+
+<!-- Container -->
+<div class="container">
+    <h2>
+        {% if session['role'] == 'Customer' %} 
+            My Orders
+        {% elif session['role'] == 'Seller' %} 
+            Orders for My Products
+        {% else %} 
+            All Orders
+        {% endif %}
+    </h2>
+
+    <!-- Orders Table -->
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Date</th>
+                {% if session['role'] in ['Seller', 'Admin'] %}
+                    <th>Customer</th>
+                {% endif %}
+                {% if session['role'] == 'Admin' %}
+                    <th>Seller</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order['OrderID'] }}</td>
+                <td>{{ order['ProductName'] }}</td>
+                <td>{{ order['Quantity'] }}</td>
+                <td>{{ order['OrderDate'] }}</td>
+                
+                {% if session['role'] in ['Seller', 'Admin'] %}
+                    <td>{{ order['CustomerName'] }}</td>
+                {% endif %}
+                {% if session['role'] == 'Admin' %}
+                    <td>{{ order['SellerName'] }}</td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+</div> <!-- End container -->
+
+<!-- JS -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

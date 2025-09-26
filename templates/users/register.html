@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div>E-Commerce App</div>
+    <div>
+        <a href="{{ url_for('users.login') }}">Login</a>
+    </div>
+</div>
+
+<!-- Container -->
+<div class="container">
+    <h2>Create an Account</h2>
+    <form method="POST">
+        <input type="text" name="username" placeholder="Choose a username" required>
+        <input type="email" name="email" placeholder="Enter your email" required>
+        <input type="password" name="password" placeholder="Choose a password" required>
+
+        <!-- Role Selection -->
+        <select name="role" required>
+            <option value="">-- Select Role --</option>
+            <option value="Customer">Customer</option>
+            <option value="Seller">Seller</option>
+            <option value="Admin">Admin</option>
+        </select>
+        
+        <button type="submit" class="btn">Register</button>
+    </form>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <p>Already have an account? 
+        <a href="{{ url_for('users.login') }}">Login here</a>
+    </p>
+</div>
+
+<!-- Link JS -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
