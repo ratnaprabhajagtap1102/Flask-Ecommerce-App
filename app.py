@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template, request, redirect, url_for
 from extensions import login_manager  
 
 app = Flask(__name__)
